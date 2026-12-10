@@ -26,7 +26,7 @@ h1,h2,h3,.xm{font-family:'Lalezar','Cairo',Tahoma,'Segoe UI',sans-serif;margin:0
 .card:hover{transform:rotate(-2deg) scale(1.04)}.card .ic{font-size:2.6rem}.card h3{font-size:1.7rem;color:var(--red)}.card small{color:#555;display:block}
 .card.done{border-color:var(--green)}
 .snowman{width:120px;filter:drop-shadow(0 6px 4px rgba(0,0,0,.35))}
-.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:12px auto}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:12px auto}.board.b8{grid-template-columns:repeat(4,1fr);max-width:860px}@media(max-width:640px){.board.b8{grid-template-columns:repeat(2,1fr)}}
 .lv{font-weight:700;border-radius:10px;padding:4px;background:rgba(255,255,255,.15)}
 .tile{font:700 2.6rem 'Lalezar','Cairo',Tahoma,'Segoe UI',sans-serif;background:#fff;color:var(--red);border:5px solid var(--red);border-radius:18px;padding:18px 0;cursor:pointer}
 .tile.hard{background:var(--red);color:#fff;border-color:#fff}.tile.med{background:var(--green);color:#fff;border-color:#fff}
@@ -74,7 +74,8 @@ window.CONTENT=[
   {a:'', m:__M["media/people/old3.jpg"], am:__M["media/people/now3.jpg"]},
   {a:'', m:__M["media/people/old4.jpg"], am:__M["media/people/now4.jpg"]},
   {a:'', m:__M["media/people/old5.jpg"], am:__M["media/people/now5.jpg"]},
-  {a:'', m:__M["media/people/old6.jpg"], am:__M["media/people/now6.jpg"]}
+  {a:'', m:__M["media/people/old6.jpg"], am:__M["media/people/now6.jpg"]},
+  {a:'', l:'m', p:20, m:'', am:''} // السؤال 7 (20 نقطة): media/people/old7.jpg & now7.jpg
  ],
  [
   {a:'جينغل بيلز',    au:'media/songs/song1.mp3', aua:'media/songs/song1-original.mp3'},
@@ -97,7 +98,17 @@ window.CONTENT=[
  ],
  [ {a:''} ],
  [ {m:__M["media/memory/scene.jpg"]} ],
- [ {} ]
+ [ {} ],
+ [
+  {q:'إيه هو أطول نهر في العالم وموجود في مصر؟', a:'نهر النيل'},
+  {q:'إيه هو الحيوان اللي بنسمّيه سفينة الصحراء؟', a:'الجمل'},
+  {q:'السنة فيها كام شهر؟', a:'١٢ شهر'},
+  {q:'قوس قزح فيه كام لون؟', a:'٧ ألوان'},
+  {q:'إيه هو أسرع حيوان على الأرض؟', a:'الفهد'},
+  {q:'الشمس بتطلع الصبح من أنهي اتجاه؟', a:'الشرق'},
+  {q:'النحلة بتعملنا إيه حلو ومفيد بناكله؟', a:'العسل'},
+  {q:'إيه هو أكبر حيوان في العالم وبيعيش في البحر؟', a:'الحوت الأزرق'}
+ ]
 ];
 </script>
 <script>
@@ -106,20 +117,20 @@ const BONUS=15, PTS={e:10,m:20,h:30};
 const T=[{n:'السداسية السوداء',c:'#111111',x:'#fff'},{n:'السداسية البيضاء',c:'#ffffff',x:'#c8102e'},{n:'السداسية البنية',c:'#8b5a2b',x:'#fff'},{n:'السداسية الرمادية',c:'#8d949b',x:'#fff'}];
 const S=[0,0,0,0],B=[0,0,0,0],shown=[0,0,0,0];
 const L=['e','e','m','m','h','h'],LV={e:'سهل',m:'متوسط',h:'صعب'};
-const mk=(arr,extra)=>arr.map((a,i)=>Object.assign({l:L[i],a,done:false},extra?extra[i]:{}));
+const mk=(arr,extra)=>arr.map((a,i)=>Object.assign({l:L[i]||'m',a,done:false},extra?extra[i]:{}));
 // ====== للتعديل: الألعاب والإجابات والكلمات ======
 const G=[
- {t:'خمّن مين الشخص',ic:'📸',d:'صورة كريسماس قديمة',qs:mk(['','','','','',''])},
+ {t:'خمّن مين الشخص',ic:'📸',d:'صورة كريسماس قديمة',qs:mk(['','','','','','',''],[,,,,,,{l:'m',p:20}])},
  {t:'خمّن الترنيمة',ic:'🎵',d:'اسمعوا اللحن بس وخمّنوا',qs:mk(['جينغل بيلز','ليلة هادئة','لاست كريسماس','جينغل بيل روك','كل ما أريده في الكريسماس','روكين أراوند ذا كريسماس تري'])},
  {t:'الصورة المقصوصة',ic:'🔍',d:'خمّن من الجزء المقصوص',qs:mk(['غزالة الكريسماس','المجوس','أجراس الكريسماس','ميلاد السيد المسيح','رجل الثلج','بابا نويل'],[{e:'🎄',o:'30% 70%'},{e:'🎅',o:'50% 85%'},{e:'🧦',o:'70% 30%'},{e:'🔔',o:'50% 20%'},{e:'🕯️',o:'55% 25%'},{e:'🍪',o:'20% 20%'}])},
  {t:'الكلمة المعكوسة',ic:'🔤',d:'المقدّم بينطق الحروف بالعكس',qs:mk(['هدية','نجمة','الميلاد','الهدايا','شجرة الميلاد','كعكة الزنجبيل'])}
 ];
 const MAZE_SANTA=__M["assets/santa.png"];
 const FACE_SRC=__M["assets/face.png"];
-G.push({t:'ذاكرة الكريسماس',ic:'🧠',d:'48 كارت… لاقوا الأزواج المتطابقة',mem:1,qs:mk(['32'])},{t:'ذاكرة الصورة',ic:'🖼️',d:'افتكروا أكبر عدد من حاجات الصورة · كل حاجة = نقطة',mem:1,qs:mk(['40'],[{m:__M["media/memory/scene.jpg"]}])},{t:'متاهة الكريسماس',ic:'🧭',d:'٨ أبواب… باب واحد بس يوصّل لبابا نويل',mem:1,qs:mk(['50'],[{m:FACE_SRC}])});
+const GEN_QS=[{q:'إيه هو أطول نهر في العالم وموجود في مصر؟',a:'نهر النيل'},{q:'إيه هو الحيوان اللي بنسمّيه سفينة الصحراء؟',a:'الجمل'},{q:'السنة فيها كام شهر؟',a:'١٢ شهر'},{q:'قوس قزح فيه كام لون؟',a:'٧ ألوان'},{q:'إيه هو أسرع حيوان على الأرض؟',a:'الفهد'},{q:'الشمس بتطلع الصبح من أنهي اتجاه؟',a:'الشرق'},{q:'النحلة بتعملنا إيه حلو ومفيد بناكله؟',a:'العسل'},{q:'إيه هو أكبر حيوان في العالم وبيعيش في البحر؟',a:'الحوت الأزرق'}];function randGenW(){const w=[10,20,30],pool=[10,20,30];while(pool.length<8)pool.push(w[Math.floor(Math.random()*3)]);pool.sort(()=>Math.random()-.5);if(G[7])G[7].qs.forEach((q,i)=>{q.p=pool[i]})}G.push({t:'ذاكرة الكريسماس',ic:'🧠',d:'48 كارت… لاقوا الأزواج المتطابقة',mem:1,qs:mk(['32'])},{t:'ذاكرة الصورة',ic:'🖼️',d:'افتكروا أكبر عدد من حاجات الصورة · كل حاجة = نقطة',mem:1,qs:mk(['40'],[{m:__M["media/memory/scene.jpg"]}])},{t:'متاهة الكريسماس',ic:'🧭',d:'٨ أبواب… باب واحد بس يوصّل لبابا نويل',mem:1,qs:mk(['50'],[{m:FACE_SRC}])},{t:'أسئلة عامة',ic:'💡',d:'٨ أسئلة سهلة وممتعة · نقاط عشوائية (١٠ / ٢٠ / ٣٠)',qs:GEN_QS.map(x=>({l:'m',p:20,q:x.q,a:x.a,done:false}))});randGenW();
 let SANTAS=new Set();function pickSantas(){const ks=['menu'];G.forEach((g,gi)=>g.qs.forEach((q,i)=>ks.push('g'+gi+'q'+i)));SANTAS=new Set(ks.sort(()=>Math.random()-.5).slice(0,5+(Math.random()<.5?1:0)))}pickSantas();
 const found={},D=[0,0,0,0];let cur={g:0,q:0,dbl:-1},busy=0,ctx,src;
-const $=s=>document.querySelector(s),app=$('#app'),pts=q=>PTS[q.l];
+const $=s=>document.querySelector(s),app=$('#app'),pts=q=>q.p||PTS[q.l]||20;
 for(let i=0;i<40;i++){const f=document.createElement('div');f.className='flake';f.textContent='❄';f.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*16}px;animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*12}s`;document.body.appendChild(f)}
 function go(fn){if(busy)return;busy=1;stop();clearInterval(mt);const s=$('#sl');s.classList.remove('fly');void s.offsetWidth;s.classList.add('fly');app.classList.add('out');
  setTimeout(()=>{fn();app.scrollTop=0;app.classList.remove('out')},650);setTimeout(()=>busy=0,1400)}
@@ -129,10 +140,10 @@ const strip=()=>'';
 const hs=k=>(found[k]||!SANTAS.has(k))?'':`<img class="hs" src="${IMG.santa}" style="left:${6+Math.random()*84}%;top:${12+Math.random()*70}%" onclick="findSanta('${k}')" alt="">`;
 const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('xmasgame',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 let svT;const sv=()=>{clearTimeout(svT);svT=setTimeout(saveC,700)};
-async function saveC(){try{const d=await idb();d.transaction('s','readwrite').objectStore('s').put(G.map(g=>g.qs.map(q=>({a:q.a,aCustom:q.aCustom,mb:q.mb,amb:q.amb,name:q.name,buf:q.buf,type:q.type,name2:q.name2,buf2:q.buf2,type2:q.type2,list:q.list}))),'c')}catch(e){}}
+async function saveC(){try{const d=await idb();d.transaction('s','readwrite').objectStore('s').put(G.map(g=>g.qs.map(q=>({a:q.a,aCustom:q.aCustom,q:q.q,qCustom:q.qCustom,mb:q.mb,amb:q.amb,name:q.name,buf:q.buf,type:q.type,name2:q.name2,buf2:q.buf2,type2:q.type2,list:q.list}))),'c')}catch(e){}}
 async function loadC(){try{const d=await idb();const r=d.transaction('s').objectStore('s').get('c');const data=await new Promise(res=>{r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)});
- if(data)G.forEach((g,gi)=>g.qs.forEach((q,i)=>{const s=data[gi]&&data[gi][i];if(!s)return;if(s.aCustom&&s.a!=null){q.a=s.a;q.aCustom=1}if(s.mb){q.mb=s.mb;q.m=URL.createObjectURL(s.mb)}if(s.amb){q.amb=s.amb;q.am=URL.createObjectURL(s.amb)}if(s.buf){q.name=s.name;q.buf=s.buf;q.type=s.type}if(s.buf2){q.name2=s.name2;q.buf2=s.buf2;q.type2=s.type2}if(s.list)q.list=s.list}))}catch(e){}}
-function applyContent(){G[6].qs[0].m=FACE_SRC;const C=window.CONTENT||[];G.forEach((g,gi)=>g.qs.forEach((q,i)=>{const c=C[gi]&&C[gi][i];if(!c)return;['a','m','am','au','aua'].forEach(k=>{if(c[k]!=null&&(k=='a'||c[k]))q[k]=c[k]});if(c.list&&c.list.length)q.list=c.list;if(c.au&&c.au.startsWith('data:'))q.name='ملف صوتي';if(c.aua&&c.aua.startsWith('data:'))q.name2='ملف صوتي'}))}
+ if(data)G.forEach((g,gi)=>g.qs.forEach((q,i)=>{const s=data[gi]&&data[gi][i];if(!s)return;if(s.aCustom&&s.a!=null){q.a=s.a;q.aCustom=1}if(s.qCustom&&s.q!=null){q.q=s.q;q.qCustom=1}if(s.mb){q.mb=s.mb;q.m=URL.createObjectURL(s.mb)}if(s.amb){q.amb=s.amb;q.am=URL.createObjectURL(s.amb)}if(s.buf){q.name=s.name;q.buf=s.buf;q.type=s.type}if(s.buf2){q.name2=s.name2;q.buf2=s.buf2;q.type2=s.type2}if(s.list)q.list=s.list}))}catch(e){}}
+function applyContent(){G[6].qs[0].m=FACE_SRC;const C=window.CONTENT||[];G.forEach((g,gi)=>g.qs.forEach((q,i)=>{const c=C[gi]&&C[gi][i];if(!c)return;['a','m','am','au','aua','q','l','p'].forEach(k=>{if(c[k]!=null&&(k=='a'||k=='q'||c[k]))q[k]=c[k]});if(c.list&&c.list.length)q.list=c.list;if(c.au&&c.au.startsWith('data:'))q.name='ملف صوتي';if(c.aua&&c.aua.startsWith('data:'))q.name2='ملف صوتي'}));randGenW()}
 const MEMPT=1,MEMN=[32,40];
 const MI=['🎄','🎅','🤶','🦌','⛄','❄️','⭐','🔔','🎁','🧦','🍪','🥛','🍭','🍬','🕯️','🧣','🧤','🛷','🎶','🧸','🍫','🥧','🍎','🌰','🏠','🔥','🥕','🎩','🎀','🧝','🧶','CANE'];
 const MN=['شجرة الكريسماس','بابا نويل','ماما نويل','رنّة','رجل الثلج','ندفة ثلج','نجمة','جرس','هدية','شراب (جورب)','بسكويت','كوب لبن','مصاصة','حلوى','شمعة','وشاح','قفّاز','مزلجة','موسيقى','دبدوب','شوكولاتة','فطيرة','تفاحة','كستناء','بيت','مدفأة','جزرة','قبعة','فيونكة','قزم','خيط صوف','عصاية الحلوى'];
@@ -230,33 +241,33 @@ function maze(){const m=cur.mem,q=G[6].qs[0];clearInterval(mt);cur.g=6;cur.setup
   if(m.ph==2)h+=`<div id="mr" class="dbl"><b>⏳ بيمشي من الأبواب اللي اخترتوها…</b></div><div><button id="msv" style="display:none" class="btn" onclick="msave2()">✅ سجّل النقاط · لوحة النتائج</button><button class="btn w" onclick="go(menu)">➡ القائمة</button></div>`}
  app.innerHTML=h;app.scrollTop=0;if(m.ph==1)mdots();if(m.ph==2){mdots();setTimeout(mrun,600)}}
 function askReset(){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mb"><h2 style="font-size:2.2rem">⚠️ إنت متأكد؟</h2><p>هنصفّر نقاط كل السداسيات ونرجّع كل الأسئلة اللي اتاخدت ومكافآت بابا نويل.<br>مش هينفع نرجع في الكلام ده بعد كده.</p><div class="award"><button class="btn" data-r="1">أيوه، ابدأ من الأول</button><button class="btn w" data-r="0">إلغاء</button></div></div>`;m.onclick=e=>{const r=e.target.dataset&&e.target.dataset.r;if(r==null)return;m.remove();if(r=='1')doReset()};document.body.appendChild(m)}
-function doReset(){S.fill(0);B.fill(0);shown.fill(0);D.fill(0);cur.dbl=-1;cur.mem=null;pickSantas();G.forEach(g=>g.qs.forEach(q=>q.done=false));for(const k in found)delete found[k];menu();toast('اتصفّرت اللعبة ✅')}
+function doReset(){S.fill(0);B.fill(0);shown.fill(0);D.fill(0);cur.dbl=-1;cur.mem=null;randGenW();pickSantas();G.forEach(g=>g.qs.forEach(q=>q.done=false));for(const k in found)delete found[k];menu();toast('اتصفّرت اللعبة ✅')}
 function menu(){
  app.innerHTML=strip()+`<img class="snowman" src="${IMG.snow}" alt=""><h1 class="title">🎄 لعبة الكريسماس 🎄</h1><p>اختاروا لعبة! 🎅 دوّروا على بابا نويل المستخبّي وخدوا +${BONUS} نقطة!</p>
  <div class="cards">${G.map((g,i)=>{const n=g.qs.filter(q=>q.done).length;return `<div class="card ${n==g.qs.length?'done':''}" onclick="go(()=>enter(${i}))"><div class="ic">${g.ic}</div><h3>${g.t}</h3><small>${g.d}</small><small><b>اتلعب ${n}/${g.qs.length}</b></small></div>`}).join('')}</div>
  <button class="btn w" onclick="go(score)">🏆 لوحة النتائج</button><button class="btn" onclick="askReset()">🔄 ابدأ اللعبة من الأول</button>`+hs('menu')}
-function board(g){cur.g=g;cur.setup=0;cur.dbl=-1;const G0=G[g];
- app.innerHTML=strip()+`<h2 class="title" style="font-size:3rem">${G0.ic} ${G0.t}</h2><div class="board">${[3,0,4,1,5,2].map(i=>{const q=G0.qs[i];return `<div class="tile ${q.done?'used':''}" onclick="go(()=>ques(${i}))">${pts(q)}</div>`}).join('')}</div>
- ${g<3?`<button class="btn w" onclick="go(()=>setup(${g},-1))">${g==1?'🎵 جهّز الترانيم':'🖼️ جهّز الصور'}</button>`:''}<button class="btn g" onclick="go(menu)">➡ القائمة</button><button class="btn w" onclick="go(score)">🏁 خلّصنا الجولة · لوحة النتائج</button>`}
+function board(g){cur.g=g;cur.setup=0;cur.dbl=-1;const G0=G[g],n=G0.qs.length,ord=n==6?[3,0,4,1,5,2]:(n==7?[3,0,4,1,5,2,6]:G0.qs.map((_,i)=>i));
+ app.innerHTML=strip()+`<h2 class="title" style="font-size:3rem">${G0.ic} ${G0.t}</h2><div class="board ${n==8?'b8':''}">${ord.map((i,k)=>{const q=G0.qs[i];return `<div class="tile ${q.done?'used':''}" ${n==7&&k==6?'style="grid-column:2"':''} onclick="go(()=>ques(${i}))">${pts(q)}</div>`}).join('')}</div>
+ ${(g<3||g==7)?`<button class="btn w" onclick="go(()=>setup(${g},-1))">${g==1?'🎵 جهّز الترانيم':(g==7?'✏️ عدّل الأسئلة':'🖼️ جهّز الصور')}</button>`:''}<button class="btn g" onclick="go(menu)">➡ القائمة</button><button class="btn w" onclick="go(score)">🏁 خلّصنا الجولة · لوحة النتائج</button>`}
 function ques(i){cur.q=i;cur.setup=0;const g=cur.g,q=G[g].qs[i],k='g'+g+'q'+i;
  const pick=(a,txt,kk)=>`<label class="btn w">${txt}<input type="file" accept="${a}" hidden onchange="load(event,'${kk||'m'}',${i})"></label>`;
  let media='',ans=`<div id="ans" class="ans blur" contenteditable="true" oninput="G[${g}].qs[${i}].a=this.textContent;G[${g}].qs[${i}].aCustom=1;sv()">${q.a}</div>`,extra='';
  if(g==0)media=q.m?`<img class="ph" src="${q.m}" alt="">`+pick('image/*','🔄 غيّر الصورة'):`<div style="font-size:3rem">📸</div><p>ضيفوا صورة الكريسماس القديمة للشخص اللي هنخمّنه</p>`+pick('image/*','📁 ضيف الصورة');
  if(g==1){const aa='audio/*,video/mp4,.mp3,.wav,.m4a,.mp4,.ogg,.aac';media=`<div style="font-size:4rem">🎧</div><p>${q.name?'✅ الموسيقى جاهزة: '+esc(q.name):'شغّل الموسيقى (السؤال) وخمّنوا الترنيمة'}</p><div><button class="btn" onclick="play(0)">▶ شغّل الموسيقى</button><button class="btn g" onclick="stop()">⏹ وقّف</button></div>`+pick(aa,q.name?'🔄 غيّر الموسيقى':'📁 ضيف الموسيقى (السؤال)','m')+`<p style="margin:4px">${q.name2?'✅ الترنيمة كاملة جاهزة: '+esc(q.name2):'الترنيمة كاملة (الإجابة – بتظهر بعد إظهار الإجابة)'}</p>`+pick(aa,q.name2?'🔄 غيّر الترنيمة كاملة':'📁 ضيف الترنيمة كاملة (الإجابة)','au2')+`<div id="orig" class="hid"><button class="btn" onclick="play(1)">🎤 شغّل الترنيمة كاملة</button></div>`}
  if(g==2)media=q.m?`<img class="ph" src="${q.m}" alt="">`+pick('image/*','🔄 غيّر الصورة'):`<div class="crop"><div class="ci" style="transform:scale(6);transform-origin:${q.o||'50% 50%'}"><span>${q.e}</span></div></div><p>صورة تجريبية – ضيفوا الصورة المقصوصة</p>`+pick('image/*','📁 ضيف الصورة المقصوصة');
- if(g==3)media=`<div style="font-size:4rem">🗣️</div><p>المقدّم هينطق حروف الكلمة بالعكس حرف حرف… خمّنوا الكلمة!</p>`;
+ if(g==3)media=`<div style="font-size:4rem">🗣️</div><p>المقدّم هينطق حروف الكلمة بالعكس حرف حرف… خمّنوا الكلمة!</p>`;if(g==7)media=`<div style="font-size:3.5rem">💡</div><p contenteditable="true" oninput="G[7].qs[${i}].q=this.textContent;G[7].qs[${i}].qCustom=1;sv()" style="font-size:clamp(1.55rem,3.6vw,2.35rem);font-weight:700;line-height:1.55;margin:8px 10px;outline:none">${esc(q.q||'')}</p>`;
  if(g==0||g==2){ans=`<div id="ans" class="ans im hid">${q.am?`<img src="${q.am}" alt="">`:`<div style="font-size:2rem;padding:20px;background:#fff;color:var(--green);border-radius:14px">لسه محدّش ضاف صورة الإجابة</div>`}<span class="cap" contenteditable="true" oninput="G[${g}].qs[${i}].a=this.textContent;G[${g}].qs[${i}].aCustom=1;sv()" style="background:#fff;color:var(--green);border-radius:12px;padding:2px 18px;display:inline-block">${q.a}</span></div>`;
   extra=`<div>${pick('image/*',q.am?'🔄 غيّر صورة الإجابة':(g==0?'📁 ضيف صورة الشخص (الإجابة)':'📁 ضيف الصورة الأصلية (الإجابة)'),'am')}</div>`}
  app.innerHTML=strip()+`<h2 class="title" style="font-size:2.6rem">${G[g].t} · ${pts(q)} نقطة</h2><div class="box">${media}</div>${ans}${extra}<div><button class="btn" onclick="$('#ans').classList.remove('blur','hid');const o=$('#orig');o&&o.classList.remove('hid')">👀 اظهر الإجابة</button></div>
  <div class="dbl"><b>⚡ ضاعف النقاط (مرة واحدة بس لكل سداسية):</b><br>${T.map((t,n)=>`<button id="d${n}" class="btn ${cur.dbl==n?'on':''}" style="background:${t.c};color:${t.x}" ${D[n]?'disabled':`onclick="dbl(${n})"`}>${D[n]?'✖ ':'⚡ '}${t.n}</button>`).join('')}<div id="dn" style="min-height:1.6em">${cur.dbl>=0?'⚡ '+T[cur.dbl].n+' هتاخد الضعف لو جاوبت صح':''}</div></div><p style="margin:6px">مين جاوب صح؟ <b>(+${pts(q)})</b></p><div class="award">${T.map((t,n)=>tb(n,`onclick="award(${n})"`)).join('')}<button class="btn w" onclick="award(-1)">ولا حد</button></div>
- ${g<3?`<button class="btn w" onclick="go(()=>setup(${g},${i}))">${g==1?'🎵 جهّز الترانيم':'🖼️ جهّز الصور'}</button>`:''}<button class="btn g" onclick="go(()=>board(${g}))">➡ ارجع للوحة</button>`+hs(k)}
+ ${(g<3||g==7)?`<button class="btn w" onclick="go(()=>setup(${g},${i}))">${g==1?'🎵 جهّز الترانيم':(g==7?'✏️ عدّل الأسئلة':'🖼️ جهّز الصور')}</button>`:''}<button class="btn g" onclick="go(()=>board(${g}))">➡ ارجع للوحة</button>`+hs(k)}
 async function load(e,kk,i){const f=e.target.files[0];if(!f)return;const q=G[cur.g].qs[i];
  if(cur.g==1||f.type.startsWith('audio')||/\.(mp3|wav|m4a|mp4|ogg|aac|webm|flac)$/i.test(f.name)){const b=await f.arrayBuffer();if(kk=='au2'){q.name2=f.name;q.buf2=b;q.type2=f.type}else{q.name=f.name;q.buf=b;q.type=f.type}}else{q[kk]=URL.createObjectURL(f);q[kk=='am'?'amb':'mb']=f}saveC();cur.setup?setup(cur.g,cur.back):(G[cur.g].mem?memory(cur.g):ques(i))}
 function setup(g,back){cur.g=g;cur.back=back;cur.setup=1;const G0=G[g];
  const th=s=>s?`<img src="${s}" style="height:64px;border-radius:8px;border:3px solid #fff" alt="">`:`<span style="opacity:.6">—</span>`;
  const inp=(a,txt,kk,i)=>`<label class="btn w">${txt}<input type="file" accept="${a}" hidden onchange="load(event,'${kk}',${i})"></label>`;
- app.innerHTML=`<h2 class="title" style="font-size:2.6rem">${g==1?'🎵':'🖼️'} تجهيز: ${G0.t}</h2><p>${g==1?'اكتب اسم كل ترنيمة، وضيف ملف الموسيقى (السؤال) وملف الترنيمة كاملة (الإجابة) — يقبل mp3 / mp4 / m4a / wav':'ضيف الصور هنا براحتك وبعدين ارجع'}</p><div style="max-width:760px;margin:auto">${G0.qs.map((q,i)=>`<div class="box" style="min-height:0;flex-direction:row;flex-wrap:wrap;margin:8px auto"><b>${pts(q)}</b><span contenteditable="true" class="nm" oninput="G[${g}].qs[${i}].a=this.textContent;G[${g}].qs[${i}].aCustom=1;sv()">${q.a}</span>${g==1?(q.name?'<small>✅ الموسيقى: '+esc(q.name)+'</small>':'')+inp('audio/*,video/mp4,.mp3,.wav,.m4a,.mp4,.ogg,.aac',q.name?'🔄 غيّر الموسيقى':'📁 ضيف الموسيقى (السؤال)','m',i)+(q.name2?'<small>✅ الترنيمة: '+esc(q.name2)+'</small>':'')+inp('audio/*,video/mp4,.mp3,.wav,.m4a,.mp4,.ogg,.aac',q.name2?'🔄 غيّر الترنيمة':'📁 ضيف الترنيمة كاملة (الإجابة)','au2',i):th(q.m)+inp('image/*',q.m?'🔄 غيّر صورة السؤال':'📁 ضيف صورة السؤال','m',i)+th(q.am)+inp('image/*',q.am?'🔄 غيّر صورة الإجابة':'📁 ضيف صورة الإجابة','am',i)}</div>`).join('')}</div>
- <button class="btn g" onclick="go(()=>${back>=0?'ques('+back+')':'board('+g+')'})">➡ ${back>=0?'ارجع للسؤال':'ارجع للوحة'}</button>`}
+ app.innerHTML=`<h2 class="title" style="font-size:2.6rem">${g==1?'🎵':(g==7?'✏️':'🖼️')} تجهيز: ${G0.t}</h2><p>${g==1?'اكتب اسم كل ترنيمة، وضيف ملف الموسيقى (السؤال) وملف الترنيمة كاملة (الإجابة) — يقبل mp3 / mp4 / m4a / wav':(g==7?'تقدر تعدّل أي سؤال أو إجابة، أو تغيّر توزيع النقاط العشوائية (١٠ / ٢٠ / ٣٠)':'ضيف الصور هنا براحتك وبعدين ارجع')}</p><div style="max-width:760px;margin:auto">${G0.qs.map((q,i)=>`<div class="box" style="min-height:0;flex-direction:row;flex-wrap:wrap;margin:8px auto"><b>${pts(q)}</b>${g==7?`<span contenteditable="true" class="nm" style="flex:1;min-width:200px;border-radius:12px;padding:6px 12px" oninput="G[7].qs[${i}].q=this.textContent;G[7].qs[${i}].qCustom=1;sv()">${esc(q.q||'')}</span><span>⬅️</span>`:''}<span contenteditable="true" class="nm" oninput="G[${g}].qs[${i}].a=this.textContent;G[${g}].qs[${i}].aCustom=1;sv()">${q.a}</span>${g==7?'':(g==1?(q.name?'<small>✅ الموسيقى: '+esc(q.name)+'</small>':'')+inp('audio/*,video/mp4,.mp3,.wav,.m4a,.mp4,.ogg,.aac',q.name?'🔄 غيّر الموسيقى':'📁 ضيف الموسيقى (السؤال)','m',i)+(q.name2?'<small>✅ الترنيمة: '+esc(q.name2)+'</small>':'')+inp('audio/*,video/mp4,.mp3,.wav,.m4a,.mp4,.ogg,.aac',q.name2?'🔄 غيّر الترنيمة':'📁 ضيف الترنيمة كاملة (الإجابة)','au2',i):th(q.m)+inp('image/*',q.m?'🔄 غيّر صورة السؤال':'📁 ضيف صورة السؤال','m',i)+th(q.am)+inp('image/*',q.am?'🔄 غيّر صورة الإجابة':'📁 ضيف صورة الإجابة','am',i))}</div>`).join('')}</div>
+ ${g==7?`<button class="btn w" onclick="randGenW();setup(7,${back});toast('🎲 اتوزّعت النقاط عشوائي من جديد!')">🎲 عشوائي للنقاط</button>`:''}<button class="btn g" onclick="go(()=>${back>=0?'ques('+back+')':'board('+g+')'})">➡ ${back>=0?'ارجع للسؤال':'ارجع للوحة'}</button>`}
 let aud,mt;
 function play(w){const q=G[cur.g].qs[cur.q];const bl=(x,t)=>URL.createObjectURL(new Blob([x],{type:t||'audio/mpeg'}));const u=w==1?((q.buf2?bl(q.buf2,q.type2):null)||q.aua):((q.buf?bl(q.buf,q.type):null)||q.au);
  if(!u)return toast(w==1?'ضيفوا ملف الترنيمة كاملة الأول':'ضيفوا ملف الموسيقى الأول');stop();aud=new Audio(u);aud.play().catch(()=>toast('مش لاقي الملف الصوتي – ضيفه من زرار الإضافة أو في مجلد media/songs'))}
