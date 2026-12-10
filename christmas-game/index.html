@@ -48,7 +48,7 @@ h1,h2,h3,.xm{font-family:'Lalezar','Cairo',Tahoma,'Segoe UI',sans-serif;margin:0
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:70;display:flex;align-items:center;justify-content:center}
 .mb{background:#fff;color:var(--green);border:6px solid var(--red);border-radius:24px;padding:22px;max-width:92vw}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:var(--red);padding:8px 20px;border-radius:999px;z-index:80;font-weight:600}
-.ans img{max-height:34vh;max-width:80vw;border:5px solid var(--red);border-radius:12px;display:block;margin:0 auto 6px}.ans .cap{display:block;font-size:1.8rem;outline:none}.ans.im{background:transparent;padding:0;min-width:0}.ph.sm{max-height:34vh}.lt{font-weight:400}
+.ans img{max-height:34vh;max-width:80vw;border:5px solid var(--red);border-radius:12px;display:block;margin:0 auto 6px}.ans .cap{display:block;font-size:1.8rem;outline:none}.ans .cap:empty{display:none!important}.ans.im{background:transparent;padding:0;min-width:0}.ph.sm{max-height:34vh}.lt{font-weight:400}
 .btn:disabled{opacity:.35;pointer-events:none;box-shadow:none}.btn.on{outline:5px solid var(--gold);transform:scale(1.08)}.ans.hid{display:none}.dbl{background:rgba(0,0,0,.25);border-radius:16px;padding:8px;margin:8px auto;max-width:760px}
 #orig.hid{display:none}
 .mg{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;max-width:960px;margin:10px auto}.mg>div{background:#fff;color:#333;border:3px solid var(--red);border-radius:14px;padding:6px 2px;font-size:clamp(1.5rem,4vw,2.8rem);line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center}.mg small{font:700 .72rem 'Cairo',Tahoma,sans-serif;color:var(--green);text-align:center}.mg svg{display:inline-block}
@@ -75,7 +75,7 @@ const L=['e','e','m','m','h','h'],LV={e:'سهل',m:'متوسط',h:'صعب'};
 const mk=(arr,extra)=>arr.map((a,i)=>Object.assign({l:L[i],a,done:false},extra?extra[i]:{}));
 // ====== للتعديل: الألعاب والإجابات والكلمات ======
 const G=[
- {t:'خمّن مين الشخص',ic:'📸',d:'صورة كريسماس قديمة',qs:mk(['اسم الشخص 1','اسم الشخص 2','اسم الشخص 3','اسم الشخص 4','اسم الشخص 5','اسم الشخص 6'])},
+ {t:'خمّن مين الشخص',ic:'📸',d:'صورة كريسماس قديمة',qs:mk(['','','','','',''])},
  {t:'خمّن الترنيمة',ic:'🎵',d:'اسمعوا اللحن بس وخمّنوا',qs:mk(['جينغل بيلز','ليلة هادئة','لاست كريسماس','جينغل بيل روك','كل ما أريده في الكريسماس','روكين أراوند ذا كريسماس تري'])},
  {t:'الصورة المقصوصة',ic:'🔍',d:'خمّن من الجزء المقصوص',qs:mk(['غزالة الكريسماس','المجوس','أجراس الكريسماس','ميلاد السيد المسيح','رجل الثلج','بابا نويل'],[{e:'🎄',o:'30% 70%'},{e:'🎅',o:'50% 85%'},{e:'🧦',o:'70% 30%'},{e:'🔔',o:'50% 20%'},{e:'🕯️',o:'55% 25%'},{e:'🍪',o:'20% 20%'}])},
  {t:'الكلمة المعكوسة',ic:'🔤',d:'المقدّم بينطق الحروف بالعكس',qs:mk(['هدية','نجمة','الميلاد','الهدايا','شجرة الميلاد','كعكة الزنجبيل'])}
@@ -98,7 +98,7 @@ let svT;const sv=()=>{clearTimeout(svT);svT=setTimeout(saveC,700)};
 async function saveC(){try{const d=await idb();d.transaction('s','readwrite').objectStore('s').put(G.map(g=>g.qs.map(q=>({a:q.a,mb:q.mb,amb:q.amb,name:q.name,buf:q.buf,name2:q.name2,buf2:q.buf2,list:q.list}))),'c')}catch(e){}}
 async function loadC(){try{const d=await idb();const r=d.transaction('s').objectStore('s').get('c');const data=await new Promise(res=>{r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)});
  if(data)G.forEach((g,gi)=>g.qs.forEach((q,i)=>{const s=data[gi]&&data[gi][i];if(!s)return;if(s.a!=null)q.a=s.a;if(s.mb){q.mb=s.mb;q.m=URL.createObjectURL(s.mb)}if(s.amb){q.amb=s.amb;q.am=URL.createObjectURL(s.amb)}q.name=s.name;q.buf=s.buf;q.name2=s.name2;q.buf2=s.buf2;if(s.list)q.list=s.list}))}catch(e){}}
-function applyContent(){G[6].qs[0].m=FACE_SRC;const C=window.CONTENT||[];G.forEach((g,gi)=>g.qs.forEach((q,i)=>{const c=C[gi]&&C[gi][i];if(!c)return;['a','m','am','au','aua'].forEach(k=>{if(c[k])q[k]=c[k]});if(c.list&&c.list.length)q.list=c.list;if(c.au)q.name=c.au.startsWith('data:')?'ملف صوتي':c.au.split('/').pop();if(c.aua)q.name2=c.aua.startsWith('data:')?'ملف صوتي':c.aua.split('/').pop()}))}
+function applyContent(){G[6].qs[0].m=FACE_SRC;const C=window.CONTENT||[];G.forEach((g,gi)=>g.qs.forEach((q,i)=>{const c=C[gi]&&C[gi][i];if(!c)return;['a','m','am','au','aua'].forEach(k=>{if(c[k]!=null&&(k=='a'||c[k]))q[k]=c[k]});if(c.list&&c.list.length)q.list=c.list;if(c.au)q.name=c.au.startsWith('data:')?'ملف صوتي':c.au.split('/').pop();if(c.aua)q.name2=c.aua.startsWith('data:')?'ملف صوتي':c.aua.split('/').pop()}))}
 const MEMPT=1,MEMN=[32,40];
 const MI=['🎄','🎅','🤶','🦌','⛄','❄️','⭐','🔔','🎁','🧦','🍪','🥛','🍭','🍬','🕯️','🧣','🧤','🛷','🎶','🧸','🍫','🥧','🍎','🌰','🏠','🔥','🥕','🎩','🎀','🧝','🧶','CANE'];
 const MN=['شجرة الكريسماس','بابا نويل','ماما نويل','رنّة','رجل الثلج','ندفة ثلج','نجمة','جرس','هدية','شراب (جورب)','بسكويت','كوب لبن','مصاصة','حلوى','شمعة','وشاح','قفّاز','مزلجة','موسيقى','دبدوب','شوكولاتة','فطيرة','تفاحة','كستناء','بيت','مدفأة','جزرة','قبعة','فيونكة','قزم','خيط صوف','عصاية الحلوى'];

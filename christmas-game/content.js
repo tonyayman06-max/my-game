@@ -4,12 +4,12 @@
 window.CONTENT=[
  // اللعبة 1: خمّن الشخص  (media/people)
  [
-  {a:'اسم الشخص 1', m:'media/people/old1.jpg', am:'media/people/now1.jpg'},
-  {a:'اسم الشخص 2', m:'media/people/old2.jpg', am:'media/people/now2.jpg'},
-  {a:'اسم الشخص 3', m:'media/people/old3.jpg', am:'media/people/now3.jpg'},
-  {a:'اسم الشخص 4', m:'media/people/old4.jpg', am:'media/people/now4.jpg'},
-  {a:'اسم الشخص 5', m:'media/people/old5.jpg', am:'media/people/now5.jpg'},
-  {a:'اسم الشخص 6', m:'media/people/old6.jpg', am:'media/people/now6.jpg'}
+  {a:'', m:'media/people/old1.jpg', am:'media/people/now1.jpg'},
+  {a:'', m:'media/people/old2.jpg', am:'media/people/now2.jpg'},
+  {a:'', m:'media/people/old3.jpg', am:'media/people/now3.jpg'},
+  {a:'', m:'media/people/old4.jpg', am:'media/people/now4.jpg'},
+  {a:'', m:'media/people/old5.jpg', am:'media/people/now5.jpg'},
+  {a:'', m:'media/people/old6.jpg', am:'media/people/now6.jpg'}
  ],
  // اللعبة 2: خمّن الترنيمة  (media/songs)
  [
