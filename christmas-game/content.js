@@ -22,12 +22,12 @@ window.CONTENT=[
  ],
  // اللعبة 3: الصورة المقصوصة  (media/crops)
  [
-  {a:'شجرة الميلاد', m:'media/crops/c1.jpg', am:'media/crops/o1.jpg'},
-  {a:'بابا نويل',    m:'media/crops/c2.jpg', am:'media/crops/o2.jpg'},
-  {a:'الجورب',       m:'media/crops/c3.jpg', am:'media/crops/o3.jpg'},
-  {a:'الجرس',        m:'media/crops/c4.jpg', am:'media/crops/o4.jpg'},
-  {a:'الشمعة',       m:'media/crops/c5.jpg', am:'media/crops/o5.jpg'},
-  {a:'البسكويت',     m:'media/crops/c6.jpg', am:'media/crops/o6.jpg'}
+  {a:'غزالة الكريسماس',   m:'media/crops/c1.jpg', am:'media/crops/o1.jpg'},
+  {a:'المجوس',            m:'media/crops/c2.jpg', am:'media/crops/o2.jpg'},
+  {a:'أجراس الكريسماس',   m:'media/crops/c3.jpg', am:'media/crops/o3.jpg'},
+  {a:'ميلاد السيد المسيح', m:'media/crops/c4.jpg', am:'media/crops/o4.jpg'},
+  {a:'رجل الثلج',         m:'media/crops/c5.jpg', am:'media/crops/o5.jpg'},
+  {a:'بابا نويل',         m:'media/crops/c6.jpg', am:'media/crops/o6.jpg'}
  ],
  // اللعبة 4: الكلمة (المقدّم بينطق الحروف بالعكس) - مفيش ملفات
  [
