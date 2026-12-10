@@ -68,7 +68,21 @@ def build(out_path: str, artifact_mode: bool = False) -> None:
         head_part,
     )
 
-    # Deduplicate MAZE_SANTA and FACE_SRC in script_part through __M.
+    # Replace quoted asset/media string literals in JS (js_clean and script_part) with __M["path"] when file exists.
+    pat_js_str = re.compile(
+        r'(?<!__M\[)(["\'])((?:assets|media)/[\w\-/.]+\.(?:png|jpg|jpeg|gif|webp|mp3|m4a|wav|ogg))\1'
+    )
+
+    def repl_js_str(m: re.Match) -> str:
+        rel = m.group(2)
+        if data_uri(rel) is not None:
+            return f'__M[{json.dumps(rel)}]'
+        return m.group(0)
+
+    js_clean = pat_js_str.sub(repl_js_str, js_clean)
+    script_part = pat_js_str.sub(repl_js_str, script_part)
+
+    # Deduplicate MAZE_SANTA and FACE_SRC in script_part through __M (AFTER pat_js_str so keys are not double-wrapped).
     if 'assets/santa.png' in media_cache:
         script_part = re.sub(
             r"const MAZE_SANTA='data:[^']+';",
@@ -84,22 +98,12 @@ def build(out_path: str, artifact_mode: bool = False) -> None:
             count=1,
         )
 
-    # Replace quoted asset/media string literals in JS (js_clean and script_part) with __M["path"] when file exists.
-    pat_js_str = re.compile(
-        r'(["\'])((?:assets|media)/[\w\-/.]+\.(?:png|jpg|jpeg|gif|webp|mp3|m4a|wav|ogg))\1'
-    )
-
-    def repl_js_str(m: re.Match) -> str:
-        rel = m.group(2)
-        if data_uri(rel) is not None:
-            return f'__M[{json.dumps(rel)}]'
-        return m.group(0)
-
-    js_clean = pat_js_str.sub(repl_js_str, js_clean)
-    script_part = pat_js_str.sub(repl_js_str, script_part)
-
     media_script = f'<script>\nconst __M={json.dumps(media_cache, ensure_ascii=False)};\n{js_clean}\n</script>'
     out_html = head_part + media_script + script_part
+
+    assert '__M[__M[' not in out_html, 'Double __M wrapping detected!'
+    assert 'const MAZE_SANTA=__M["assets/santa.png"];' in out_html, 'MAZE_SANTA not wired'
+    assert 'const FACE_SRC=__M["assets/face.png"];' in out_html, 'FACE_SRC not wired'
 
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write(out_html)
