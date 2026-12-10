@@ -26,7 +26,7 @@ h1,h2,h3,.xm{font-family:'Lalezar','Cairo',Tahoma,'Segoe UI',sans-serif;margin:0
 .card:hover{transform:rotate(-2deg) scale(1.04)}.card .ic{font-size:2.6rem}.card h3{font-size:1.7rem;color:var(--red)}.card small{color:#555;display:block}
 .card.done{border-color:var(--green)}
 .snowman{width:120px;filter:drop-shadow(0 6px 4px rgba(0,0,0,.35))}
-.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:12px auto}.board.b8{grid-template-columns:repeat(4,1fr);max-width:860px}@media(max-width:640px){.board.b8{grid-template-columns:repeat(2,1fr)}}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:12px auto}.board.b8{grid-template-columns:repeat(4,1fr);max-width:860px}.board.b8 .tile{padding:12px 0;font-size:2.2rem}@media(max-width:640px){.board.b8{grid-template-columns:repeat(2,1fr)}}
 .lv{font-weight:700;border-radius:10px;padding:4px;background:rgba(255,255,255,.15)}
 .tile{font:700 2.6rem 'Lalezar','Cairo',Tahoma,'Segoe UI',sans-serif;background:#fff;color:var(--red);border:5px solid var(--red);border-radius:18px;padding:18px 0;cursor:pointer}
 .tile.hard{background:var(--red);color:#fff;border-color:#fff}.tile.med{background:var(--green);color:#fff;border-color:#fff}
@@ -107,7 +107,15 @@ window.CONTENT=[
   {q:'إيه هو أسرع حيوان على الأرض؟', a:'الفهد'},
   {q:'الشمس بتطلع الصبح من أنهي اتجاه؟', a:'الشرق'},
   {q:'النحلة بتعملنا إيه حلو ومفيد بناكله؟', a:'العسل'},
-  {q:'إيه هو أكبر حيوان في العالم وبيعيش في البحر؟', a:'الحوت الأزرق'}
+  {q:'إيه هو أكبر حيوان في العالم وبيعيش في البحر؟', a:'الحوت الأزرق'},
+  {q:'إيه هو الحيوان اللي بنسمّيه ملك الغابة؟', a:'الأسد'},
+  {q:'إيه هو الكوكب اللي إحنا عايشين عليه؟', a:'كوكب الأرض'},
+  {q:'اليوم الواحد فيه كام ساعة؟', a:'٢٤ ساعة'},
+  {q:'إيه هو أطول حيوان في العالم ورقبته طويلة جداً؟', a:'الزرافة'},
+  {q:'المثلث ليه كام ضلع؟', a:'٣ أضلاع'},
+  {q:'إيه هو الطائر اللي بيعيش في التلج وبيعوم بس مابيعرفش يطير؟', a:'البطريق'},
+  {q:'النبات بيمتص الميّه من التربة عن طريق إيه؟', a:'الجذور'},
+  {q:'عاصمة مصر هي مدينة إيه؟', a:'القاهرة'}
  ]
 ];
 </script>
@@ -127,7 +135,7 @@ const G=[
 ];
 const MAZE_SANTA=__M["assets/santa.png"];
 const FACE_SRC=__M["assets/face.png"];
-const GEN_QS=[{q:'إيه هو أطول نهر في العالم وموجود في مصر؟',a:'نهر النيل'},{q:'إيه هو الحيوان اللي بنسمّيه سفينة الصحراء؟',a:'الجمل'},{q:'السنة فيها كام شهر؟',a:'١٢ شهر'},{q:'قوس قزح فيه كام لون؟',a:'٧ ألوان'},{q:'إيه هو أسرع حيوان على الأرض؟',a:'الفهد'},{q:'الشمس بتطلع الصبح من أنهي اتجاه؟',a:'الشرق'},{q:'النحلة بتعملنا إيه حلو ومفيد بناكله؟',a:'العسل'},{q:'إيه هو أكبر حيوان في العالم وبيعيش في البحر؟',a:'الحوت الأزرق'}];function randGenW(){const w=[10,20,30],pool=[10,20,30];while(pool.length<8)pool.push(w[Math.floor(Math.random()*3)]);pool.sort(()=>Math.random()-.5);if(G[7])G[7].qs.forEach((q,i)=>{q.p=pool[i]})}G.push({t:'ذاكرة الكريسماس',ic:'🧠',d:'48 كارت… لاقوا الأزواج المتطابقة',mem:1,qs:mk(['32'])},{t:'ذاكرة الصورة',ic:'🖼️',d:'افتكروا أكبر عدد من حاجات الصورة · كل حاجة = نقطة',mem:1,qs:mk(['40'],[{m:__M["media/memory/scene.jpg"]}])},{t:'متاهة الكريسماس',ic:'🧭',d:'٨ أبواب… باب واحد بس يوصّل لبابا نويل',mem:1,qs:mk(['50'],[{m:FACE_SRC}])},{t:'أسئلة عامة',ic:'💡',d:'٨ أسئلة سهلة وممتعة · نقاط عشوائية (١٠ / ٢٠ / ٣٠)',qs:GEN_QS.map(x=>({l:'m',p:20,q:x.q,a:x.a,done:false}))});randGenW();
+const GEN_QS=[{q:'إيه هو أطول نهر في العالم وموجود في مصر؟',a:'نهر النيل'},{q:'إيه هو الحيوان اللي بنسمّيه سفينة الصحراء؟',a:'الجمل'},{q:'السنة فيها كام شهر؟',a:'١٢ شهر'},{q:'قوس قزح فيه كام لون؟',a:'٧ ألوان'},{q:'إيه هو أسرع حيوان على الأرض؟',a:'الفهد'},{q:'الشمس بتطلع الصبح من أنهي اتجاه؟',a:'الشرق'},{q:'النحلة بتعملنا إيه حلو ومفيد بناكله؟',a:'العسل'},{q:'إيه هو أكبر حيوان في العالم وبيعيش في البحر؟',a:'الحوت الأزرق'},{q:'إيه هو الحيوان اللي بنسمّيه ملك الغابة؟',a:'الأسد'},{q:'إيه هو الكوكب اللي إحنا عايشين عليه؟',a:'كوكب الأرض'},{q:'اليوم الواحد فيه كام ساعة؟',a:'٢٤ ساعة'},{q:'إيه هو أطول حيوان في العالم ورقبته طويلة جداً؟',a:'الزرافة'},{q:'المثلث ليه كام ضلع؟',a:'٣ أضلاع'},{q:'إيه هو الطائر اللي بيعيش في التلج وبيعوم بس مابيعرفش يطير؟',a:'البطريق'},{q:'النبات بيمتص الميّه من التربة عن طريق إيه؟',a:'الجذور'},{q:'عاصمة مصر هي مدينة إيه؟',a:'القاهرة'}];function randGenW(){if(!G[7])return;const w=[10,20,30],len=G[7].qs.length,pool=[10,20,30];while(pool.length<len)pool.push(w[Math.floor(Math.random()*3)]);pool.sort(()=>Math.random()-.5);G[7].qs.forEach((q,i)=>{q.p=pool[i]})}G.push({t:'ذاكرة الكريسماس',ic:'🧠',d:'48 كارت… لاقوا الأزواج المتطابقة',mem:1,qs:mk(['32'])},{t:'ذاكرة الصورة',ic:'🖼️',d:'افتكروا أكبر عدد من حاجات الصورة · كل حاجة = نقطة',mem:1,qs:mk(['40'],[{m:__M["media/memory/scene.jpg"]}])},{t:'متاهة الكريسماس',ic:'🧭',d:'٨ أبواب… باب واحد بس يوصّل لبابا نويل',mem:1,qs:mk(['50'],[{m:FACE_SRC}])},{t:'أسئلة عامة',ic:'💡',d:'١٦ سؤال سهل وممتع · نقاط عشوائية (١٠ / ٢٠ / ٣٠)',qs:GEN_QS.map(x=>({l:'m',p:20,q:x.q,a:x.a,done:false}))});randGenW();
 let SANTAS=new Set();function pickSantas(){const ks=['menu'];G.forEach((g,gi)=>g.qs.forEach((q,i)=>ks.push('g'+gi+'q'+i)));SANTAS=new Set(ks.sort(()=>Math.random()-.5).slice(0,5+(Math.random()<.5?1:0)))}pickSantas();
 const found={},D=[0,0,0,0];let cur={g:0,q:0,dbl:-1},busy=0,ctx,src;
 const $=s=>document.querySelector(s),app=$('#app'),pts=q=>q.p||PTS[q.l]||20;
@@ -247,7 +255,7 @@ function menu(){
  <div class="cards">${G.map((g,i)=>{const n=g.qs.filter(q=>q.done).length;return `<div class="card ${n==g.qs.length?'done':''}" onclick="go(()=>enter(${i}))"><div class="ic">${g.ic}</div><h3>${g.t}</h3><small>${g.d}</small><small><b>اتلعب ${n}/${g.qs.length}</b></small></div>`}).join('')}</div>
  <button class="btn w" onclick="go(score)">🏆 لوحة النتائج</button><button class="btn" onclick="askReset()">🔄 ابدأ اللعبة من الأول</button>`+hs('menu')}
 function board(g){cur.g=g;cur.setup=0;cur.dbl=-1;const G0=G[g],n=G0.qs.length,ord=n==6?[3,0,4,1,5,2]:(n==7?[3,0,4,1,5,2,6]:G0.qs.map((_,i)=>i));
- app.innerHTML=strip()+`<h2 class="title" style="font-size:3rem">${G0.ic} ${G0.t}</h2><div class="board ${n==8?'b8':''}">${ord.map((i,k)=>{const q=G0.qs[i];return `<div class="tile ${q.done?'used':''}" ${n==7&&k==6?'style="grid-column:2"':''} onclick="go(()=>ques(${i}))">${pts(q)}</div>`}).join('')}</div>
+ app.innerHTML=strip()+`<h2 class="title" style="font-size:3rem">${G0.ic} ${G0.t}</h2><div class="board ${n>=8?'b8':''}">${ord.map((i,k)=>{const q=G0.qs[i];return `<div class="tile ${q.done?'used':''}" ${n==7&&k==6?'style="grid-column:2"':''} onclick="go(()=>ques(${i}))">${pts(q)}</div>`}).join('')}</div>
  ${(g<3||g==7)?`<button class="btn w" onclick="go(()=>setup(${g},-1))">${g==1?'🎵 جهّز الترانيم':(g==7?'✏️ عدّل الأسئلة':'🖼️ جهّز الصور')}</button>`:''}<button class="btn g" onclick="go(menu)">➡ القائمة</button><button class="btn w" onclick="go(score)">🏁 خلّصنا الجولة · لوحة النتائج</button>`}
 function ques(i){cur.q=i;cur.setup=0;const g=cur.g,q=G[g].qs[i],k='g'+g+'q'+i;
  const pick=(a,txt,kk)=>`<label class="btn w">${txt}<input type="file" accept="${a}" hidden onchange="load(event,'${kk||'m'}',${i})"></label>`;
