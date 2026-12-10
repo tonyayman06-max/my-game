@@ -10,7 +10,7 @@ window.CONTENT=[
   {a:'', m:'media/people/old4.jpg', am:'media/people/now4.jpg'},
   {a:'', m:'media/people/old5.jpg', am:'media/people/now5.jpg'},
   {a:'', m:'media/people/old6.jpg', am:'media/people/now6.jpg'},
-  {a:'', l:'m', p:20, m:'', am:''} // السؤال 7 (20 نقطة): media/people/old7.jpg & now7.jpg
+  {a:'', l:'m', p:20, m:'media/people/old7.jpg', am:'media/people/now7.jpg'}
  ],
  // اللعبة 2: خمّن الترنيمة  (media/songs)
  [
