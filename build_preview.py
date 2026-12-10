@@ -70,7 +70,7 @@ def build(out_path: str, artifact_mode: bool = False) -> None:
 
     # Replace quoted asset/media string literals in JS (js_clean and script_part) with __M["path"] when file exists.
     pat_js_str = re.compile(
-        r'(?<!__M\[)(["\'])((?:assets|media)/[\w\-/.]+\.(?:png|jpg|jpeg|gif|webp|mp3|m4a|wav|ogg))\1'
+        r'(?<!__M\[)(["\'])((?:assets|media)/[\w\-/.]+\.(?:png|jpg|jpeg|gif|webp|mp3|m4a|mp4|wav|ogg|aac|webm))\1'
     )
 
     def repl_js_str(m: re.Match) -> str:
